@@ -1,0 +1,175 @@
+body{--t:.5; --scale:3;}
+svg.root{width:1px;height:1px;position:absolute;left:-100em;}
+svg{
+  width: 100vw;
+  height: 100vh;
+  background:#e0cae0;
+  fill-opacity:0.75;
+}
+
+symbol{overflow:visible}
+
+svg use{transform:rotate(0deg); transition:transform calc(var(--t) * 1s);}
+
+svg g.a{transition:transform calc(var(--t) * 1s);}
+svg g.a{transform:scale(var(--scale)) rotate(-90deg);
+filter:url('#f')
+}
+
+
+._2{--n : 2;}
+._3{--n : 3;}
+._4{--n : 4;}
+._5{--n : 5;}
+
+svg .a g:nth-of-type(1){transform:rotate(calc(-.5 * 180deg / var(--n)));}
+svg .a g:nth-of-type(2){transform:rotate(calc( .5 * 180deg / var(--n)));}
+
+svg .a g:nth-of-type(1) use:nth-of-type(2){transform:rotate(calc(-1deg * 180 / var(--n)));}
+svg .a g:nth-of-type(1) use:nth-of-type(3){transform:rotate(calc(-2deg * 180 / var(--n)));}
+svg .a g:nth-of-type(1) use:nth-of-type(4){transform:rotate(calc(-3deg * 180 / var(--n)));}
+svg .a g:nth-of-type(1) use:nth-of-type(5){transform:rotate(calc(-4deg * 180 / var(--n)));}
+
+svg .a g:nth-of-type(2) use:nth-of-type(2){transform:rotate(calc(1deg * 180 / var(--n)));}
+svg .a g:nth-of-type(2) use:nth-of-type(3){transform:rotate(calc(2deg * 180 / var(--n)));}
+svg .a g:nth-of-type(2) use:nth-of-type(4){transform:rotate(calc(3deg * 180 / var(--n)));}
+svg .a g:nth-of-type(2) use:nth-of-type(5){transform:rotate(calc(4deg * 180 / var(--n)));}
+
+#texto1 {
+  position: fixed;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  color: rgb(14, 0, 144); /* Color del texto */
+}
+
+#texto2 {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: rgba(5, 65, 118, 0.532); /* Color del texto */
+  
+}
+
+ body {
+  background-color: transparent;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flower {
+  height: 200px;
+  width: 200px;
+  margin: 20px auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  background-color: transparent;
+
+  animation: pulsate 2s infinite;
+}
+
+.text-above,
+.text-below {
+  position: absolute;
+  text-align: center;
+  color: #007bff;
+  font-size: 25px;
+}
+
+.text-above {
+  top: -60px;
+}
+
+.text-below {
+  bottom: -120px;
+}
+
+@keyframes pulsate {
+  0% { transform: scale(1.5); }
+  50% { transform: scale(1.6); }
+  100% { transform: scale(1.5); }
+}
+
+/* CENTRO DE LA FLOR */
+
+.mid {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #5a0000, #ff0000, #7a0000);
+  z-index: 4;
+  background-size: 5px 5px;
+  filter: drop-shadow(0 0 8px #8b0000);
+}
+
+/* PETALOS */
+
+.Petal1 {
+  position: absolute;
+  left: 40px;
+  z-index: 3;
+
+  width: 120px;
+  height: 30px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle, #ff4d4d, #cc0000);
+  filter: drop-shadow(0 0 5px #990000);
+}
+
+.Petal1.p1 { transform: rotate(22.5deg); }
+.Petal1.p2 { transform: rotate(67.5deg); }
+.Petal1.p3 { transform: rotate(110.5deg); }
+.Petal1.p4 { transform: rotate(157.5deg); }
+
+.Petal2 {
+  position: absolute;
+  left: 0;
+  z-index: 2;
+
+  width: 200px;
+  height: 40px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle, #ff3333, #990000);
+  filter: drop-shadow(0 0 5px #990000);
+}
+
+.Petal2.p2 { transform: rotate(90deg); }
+.Petal2.p3 { transform: rotate(45deg); }
+.Petal2.p4 { transform: rotate(135deg); }
+
+.Petal3 {
+  position: absolute;
+  left: 0px;
+  z-index: 1;
+
+  width: 200px;
+  height: 40px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle, #ff3333, #800000);
+  filter: drop-shadow(0 0 2px #800000);
+}
+
+.Petal3.p1 { transform: rotate(22.5deg); }
+.Petal3.p2 { transform: rotate(67.5deg); }
+.Petal3.p3 { transform: rotate(110.5deg); }
+.Petal3.p4 { transform: rotate(157.5deg); }
+
+
